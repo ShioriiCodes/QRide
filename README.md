@@ -75,7 +75,7 @@ supabase/           # SQL schema reference
 
 ## Configuration
 
-Secrets should **not** be committed. Prefer build-time defines:
+Secrets should **not** be committed. If keys were ever pushed to a public remote, **rotate** them in Supabase and Google Cloud Console immediately. Prefer build-time defines:
 
 ```bash
 flutter run --dart-define=SUPABASE_URL=your_url \
@@ -83,7 +83,7 @@ flutter run --dart-define=SUPABASE_URL=your_url \
   --dart-define=GOOGLE_MAPS_API_KEY=your_maps_key
 ```
 
-Defaults in `lib/core/constants/env.dart` are for local development only—replace or override for production.
+`lib/core/constants/env.dart` reads from `String.fromEnvironment` with **empty defaults** so secrets are not stored in the repo. Pass values via `--dart-define` (or use IDE run configurations) for local runs and CI builds.
 
 Apply the schema in `supabase/schema.sql` to your Supabase project (including `driver_applications` and any migrations you add).
 
